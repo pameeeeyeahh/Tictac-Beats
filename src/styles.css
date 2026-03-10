@@ -1,0 +1,97 @@
+body{
+  margin:0;
+  overflow:hidden;
+}
+
+.app{
+  position:relative;
+  height:100vh;
+}
+
+/* fondo */
+
+.background{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  z-index:-1;
+}
+
+/* contenedor de los 3 grupos */
+
+.pads{
+  position:absolute;
+  top:58%;
+  left:49%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:215px;
+}
+
+/* cada grupo de 12 pastillas */
+
+.pad-group{
+  display:grid;
+  grid-template-columns:repeat(3,40px);
+  grid-template-rows:repeat(4,20px);
+  gap:33px;
+}
+
+/* mover cada grupo individualmente */
+
+.group1{
+  margin-right:20px;
+}
+
+.group2{
+  margin:0 0px;
+}
+
+.group3{
+  margin-left:20px;
+}
+
+/* pastillas */
+
+.pill {
+  width: 70px;
+  height: 36px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.2),
+              inset 0 4px 6px rgba(255, 255, 255, 0.8);
+}
+
+.group1 .pill.active{
+  background:orange;
+  box-shadow: 0 0 15px orange;
+}
+
+.group2 .pill.active{
+  background:#ff4fa3;
+  box-shadow: 0 0 15px #ff4fa3;
+}
+
+.group3 .pill.active{
+  background:#4caf50;
+  box-shadow: 0 0 15px #4caf50;
+}
+
+.pill.active {
+  transform: scale(0.9);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+}
+
+/* botón reset */
+
+.reset{
+  position:absolute;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+}

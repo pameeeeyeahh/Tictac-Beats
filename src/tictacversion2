@@ -1,0 +1,117 @@
+import { useState, useRef } from "react";
+
+export default function App() {
+
+  const [pads, setPads] = useState(Array(36).fill(false));
+
+  const sounds = useRef<(HTMLAudioElement | null)[]>(Array(36).fill(null));
+
+  const getSoundPath = (index:number) => {
+
+    let flavor = "";
+    let num = 0;
+
+    if(index < 12){
+      flavor = "FRESA";
+      num = index + 1;
+    }
+    else if(index < 24){
+      flavor = "NARANJA";
+      num = index - 11;
+    }
+    else{
+      flavor = "MENTA";
+      num = index - 23;
+    }
+
+    const number = String(num).padStart(2,"0");
+
+    return `/sounds/${flavor}-${number}.wav`;
+  };
+
+  const togglePad = (index:number) => {
+
+    const updated = [...pads];
+    updated[index] = !updated[index];
+    setPads(updated);
+
+    if(updated[index]){
+
+      const audio = new Audio(getSoundPath(index));
+      audio.loop = true;
+      audio.play();
+
+      sounds.current[index] = audio;
+
+    }else{
+
+      const audio = sounds.current[index];
+      if(audio){
+        audio.pause();
+        audio.currentTime = 0;
+      }
+
+    }
+  };
+
+  const reset = () => {
+
+    sounds.current.forEach(audio=>{
+      if(audio){
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    });
+
+    setPads(Array(36).fill(false));
+  };
+
+  return (
+    <div className="app">
+
+      <img src="/tictacfondofinalfinal.gif" className="background"/>
+
+      <div className="pads">
+
+        {/* FRESA */}
+        <div className="pad-group group1">
+          {pads.slice(0,12).map((active,i)=>(
+            <button
+              key={i}
+              className={`pill ${active ? "active":""}`}
+              onClick={()=>togglePad(i)}
+            />
+          ))}
+        </div>
+
+        {/* NARANJA */}
+        <div className="pad-group group2">
+          {pads.slice(12,24).map((active,i)=>(
+            <button
+              key={i}
+              className={`pill ${active ? "active":""}`}
+              onClick={()=>togglePad(i+12)}
+            />
+          ))}
+        </div>
+
+        {/* MENTA */}
+        <div className="pad-group group3">
+          {pads.slice(24,36).map((active,i)=>(
+            <button
+              key={i}
+              className={`pill ${active ? "active":""}`}
+              onClick={()=>togglePad(i+24)}
+            />
+          ))}
+        </div>
+
+      </div>
+
+      <button className="reset" onClick={reset}>
+        RESET
+      </button>
+
+    </div>
+  );
+}
