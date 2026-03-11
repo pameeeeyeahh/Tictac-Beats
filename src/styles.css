@@ -24,74 +24,64 @@ body{
 
 .pads{
   position:absolute;
-  top:58%;
-  left:49%;
-  transform:translateX(-50%);
+  top:70%;
+  left:50%;
+  transform:translate(-50%, -50%);
   display:flex;
-  gap:215px;
+  justify-content:center;
+  align-items:center;
+  gap:13vw;
 }
 
 /* cada grupo de 12 pastillas */
 
 .pad-group{
   display:grid;
-  grid-template-columns:repeat(3,40px);
-  grid-template-rows:repeat(4,20px);
-  gap:33px;
-}
-
-/* mover cada grupo individualmente */
-
-.group1{
-  margin-right:20px;
-}
-
-.group2{
-  margin:0 0px;
-}
-
-.group3{
-  margin-left:20px;
+  grid-template-columns:repeat(3,auto);
+  grid-template-rows:repeat(4,auto);
+  gap:2vw;
 }
 
 /* pastillas */
 
-.pill {
-  width: 70px;
-  height: 36px;
-  border-radius: 20px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.2),
-              inset 0 4px 6px rgba(255, 255, 255, 0.8);
+.pill{
+  width:clamp(50px,4vw,90px);
+  height:clamp(25px,2vw,45px);
+  border-radius:2vw;
+  border:none;
+  cursor:pointer;
+  transition:all 0.15s ease;
+  box-shadow: inset 0 -4px 6px rgba(0,0,0,0.2),
+              inset 0 4px 6px rgba(255,255,255,0.8);
 }
+
+/* colores activos */
 
 .group1 .pill.active{
   background:orange;
-  box-shadow: 0 0 15px orange;
+  box-shadow:0 0 15px orange;
 }
 
 .group2 .pill.active{
   background:#ff4fa3;
-  box-shadow: 0 0 15px #ff4fa3;
+  box-shadow:0 0 15px #ff4fa3;
 }
 
 .group3 .pill.active{
   background:#4caf50;
-  box-shadow: 0 0 15px #4caf50;
+  box-shadow:0 0 15px #4caf50;
 }
 
-.pill.active {
-  transform: scale(0.9);
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+.pill.active{
+  transform:scale(0.9);
+  box-shadow:0 0 15px rgba(255,255,255,0.9);
 }
 
 /* botón reset */
 
 .reset{
   position:absolute;
-  bottom:40px;
+  bottom:5vh;
   left:50%;
   transform:translateX(-50%);
 }
